@@ -1,6 +1,6 @@
 # k-industry-opcua
 
-K1842 · 工业节点读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1842 · 工业节点读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 OPC UA 工业测点节点读取，严格校验命名空间索引、节点 ID 与 StatusCode 质量码，坏质量或缺测读数绝不返回零值。
 
@@ -11,7 +11,7 @@ OPC UA 工业测点节点读取，严格校验命名空间索引、节点 ID 与
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_opcua;`：
 
 ```sh
-k add kense-labs/k-industry-opcua --version "^0.1.0"
+k add kense-labs/k-industry-opcua --version "^0.1.1"
 k lock
 k audit
 ```
