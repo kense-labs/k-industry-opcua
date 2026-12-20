@@ -1,4 +1,4 @@
-namespace core;
+namespace industry_opcua_core;
 
 import std;
 

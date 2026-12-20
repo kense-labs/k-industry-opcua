@@ -1,7 +1,7 @@
 namespace industry_opcua;
 
 import std;
-import .internal.core;
+import .internal.industry_opcua_core;
 
 struct NodeReading {
     ok:           bool = false,
@@ -25,6 +25,6 @@ fn read_node(ns: i64, node_id: i64, raw_val: i64, status_code: i64) -> NodeReadi
     if status_code != 0 {
         return NodeReading { ok: false, rc: 2, ns: ns, node_id: node_id, value: -1, quality_good: false };
     }
-    let sev = core::status_severity(status_code);
+    let sev = industry_opcua_core::status_severity(status_code);
     return NodeReading { ok: true, rc: 0, ns: ns, node_id: node_id, value: raw_val, quality_good: sev == 0 };
 }
