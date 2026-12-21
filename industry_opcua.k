@@ -12,13 +12,13 @@ struct NodeReading {
     quality_good: bool = false,
 }
 
-fn opcua_diagnostic(rc: i64) -> const u8[:] {
+inline fn opcua_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_opcua_node_identifier"; }
     return "bad_or_uncertain_opcua_status";
 }
 
-fn read_node(ns: i64, node_id: i64, raw_val: i64, status_code: i64) -> NodeReading {
+inline fn read_node(ns: i64, node_id: i64, raw_val: i64, status_code: i64) -> NodeReading {
     if ns < 0 || ns > 65535 || node_id <= 0 {
         return NodeReading { ok: false, rc: 1, .. };
     }
